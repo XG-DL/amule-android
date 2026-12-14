@@ -1,4 +1,4 @@
-# aMule for Android — version 0.1.10
+# aMule for Android — version 0.1.11
 
 ## What the app is
 
@@ -35,6 +35,10 @@ Encrypted EC protects the remote-control connection, but does not create a netwo
 The embedded Web UI and its WebView activity have been removed from the Android app. The Web UI was useful during the early work to check that the aMule core could run on Android. The native interface has since become the Android user interface for both local operation and remote control, so maintaining two separate interfaces would duplicate screens, testing and upkeep.
 
 The removal is limited to the Android WebView interface. It does not remove aMule's core, the local API service, or the ability to connect to a remote core.
+
+## Core version
+
+This release bundles aMule 3.2.0 plus the Android core patch, replacing the development commit `f1d4b19` used by 0.1.10. The pinned tag and commit are in [`native-core/core-pin.txt`](native-core/core-pin.txt).
 
 ## Requirements and feedback
 
