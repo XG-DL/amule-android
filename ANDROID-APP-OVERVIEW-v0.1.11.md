@@ -18,7 +18,7 @@ In remote mode, the app starts its local `amuleapi` service as a bridge, but doe
 
 The native screens then read from and send commands to the selected remote core. Downloads started in remote mode run on that remote host and continue there if the user switches back to local mode. The app returns to local mode on a fresh launch; remote connection details are retained so the user can reconnect from the menu.
 
-Encrypted EC protects the remote-control connection, but does not create a network route to the host. The remote machine must have EC enabled, and its configured address and port must be reachable from the phone.
+Encrypted EC protects the remote-control connection, but does not create a network route to the host. The app requires encrypted EC and does not fall back to cleartext, so the remote machine must run aMule 3.1.0 or newer (the release that introduced encrypted EC) with EC enabled, the correct password, and its configured address and port reachable from the phone.
 
 ## What changed for this release
 
@@ -42,6 +42,6 @@ This release bundles aMule 3.2.0 plus the Android core patch, replacing the deve
 
 ## Requirements and feedback
 
-The APK supports ARM64 devices running Android 13 or newer. Remote mode requires a reachable aMule core with EC enabled and the correct EC credentials.
+The APK supports ARM64 devices running Android 13 or newer. Remote mode requires a reachable aMule 3.1.0 or newer core with EC enabled and the correct EC credentials.
 
 Please report bugs or request features through the [GitHub issue tracker](https://github.com/XG-DL/amule-android/issues). Include the app version, Android version, device model and steps to reproduce. Do not post passwords or private connection details.

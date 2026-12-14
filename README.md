@@ -11,6 +11,7 @@ The interface offers **twelve languages**, including English, Spanish, Simplifie
 | Android app | Version 0.1.11 |
 | Bundled native binaries | ARM64 (`arm64-v8a`) `amuled` and `amuleapi` |
 | Bundled aMule core | 3.2.0 (+ Android patch) |
+| Remote core requirement | aMule 3.1.0 or newer with EC enabled (encrypted EC) |
 | Minimum Android version | Android 13 / API 33 |
 | Target Android version | Android 16 / API 36 |
 | Android release package | Dedicated release key with a signing lineage for existing installations |
@@ -23,7 +24,7 @@ The interface offers **twelve languages**, including English, Spanish, Simplifie
 - **Shared files:** filters, upload priority, metadata refresh, verification and file details.
 - **Clients and messages:** connected and known client views, client details, friends and conversations.
 - **Statistics:** transfer, connection and Kad graphs, session totals and a statistics tree.
-- **Preferences and About:** editable settings exposed by the API, appearance and language choices, version information and update checks.
+- **Preferences and About:** editable settings exposed by the API, appearance and language choices, version information, and an app update check against the GitHub releases.
 - **Local and remote modes:** the app opens in local mode; users can choose a remote core from the navigation menu and switch between hosts.
 
 The native screens refresh from the API's event stream, with polling for reconciliation. A refresh skips unchanged screen data and keeps the current scroll position. Downloads, Search results and Shared files use recycled lists so the app creates file cards only as they come into view. Downloads updates changed rows in place when the visible order stays the same; a structural list change redraws the page after text editing finishes. Page, search, filter, sort, selection and scroll state survive Android activity recreation. Appearance choices are stored on the Android device. The other editable preferences are sent to the running aMule daemon. See the [native interface record](NATIVE-UI.md) for the controls exercised and current feature differences.
@@ -46,7 +47,7 @@ These are screenshots of the **native Android interface**, captured in English o
 
 ## How it works
 
-In local mode, the Android foreground service starts `amuled` for eD2k/Kad and `amuleapi` for the REST API. The native screens connect to the local API on `127.0.0.1:4713`. In remote mode, the app uses encrypted EC to control the selected remote core. The service keeps a notification visible while local aMule runs, reports network and low-storage status, and can recover either local child process if it exits unexpectedly.
+In local mode, the Android foreground service starts `amuled` for eD2k/Kad and `amuleapi` for the REST API. The native screens connect to the local API on `127.0.0.1:4713`. In remote mode, the bundled `amuleapi` connects to the remote core over encrypted EC and serves the API on loopback only. The app requires encryption, so the remote core must support encrypted EC: aMule 3.1.0 or newer with EC enabled, the correct password, and the EC port reachable from the phone. The service keeps a notification visible while local aMule runs, reports network and low-storage status, and can recover either local child process if it exits unexpectedly.
 
 aMule's configuration and incomplete files live in the app's private storage. Completed downloads are published to `Downloads/aMule/Complete/`, added to aMule's shared directories, and removed from the private Incoming directory after the published copy is verified.
 
@@ -78,6 +79,8 @@ Project maintainers can prepare the signed release APK with `python3 scripts/bui
 ## Support and feedback
 
 Please report bugs and request features through the [GitHub issue tracker](https://github.com/XG-DL/amule-android/issues). Include the app version, Android version and device model, plus steps to reproduce. Do not include passwords or private connection details.
+
+The About screen lists the bundled core from `native-core/core-pin.txt` as information, along with the running API and core versions. **Check for updates** compares the installed app version with the latest GitHub release and offers the release page when a newer one exists; the bundled core can only change with a new APK.
 
 The included native binaries are built from [aMule `3.2.0`](https://github.com/amule-org/amule/releases/tag/3.2.0) plus [the Android core patch](native-core/android-core.patch); the pinned tag and commit are in [`native-core/core-pin.txt`](native-core/core-pin.txt). 3.2.0 carries the upstream security fixes published after the previously bundled `f1d4b19` snapshot. The separate [native-core build guide](native-core/README.md) and [dependency build script](native-core/build-android-deps.sh) document how to reproduce those binaries.
 

@@ -15,7 +15,7 @@ This release moves the bundled core from a development snapshot to the stable aM
 ## Requirements
 
 - ARM64 Android device running Android 13 or newer.
-- Remote mode requires the remote aMule core to have EC enabled and be reachable from the phone.
+- Remote mode requires an aMule 3.1.0 or newer core with EC enabled, the correct EC password, and the EC port reachable from the phone. The app requires encrypted EC and will not fall back to cleartext.
 
 ## Bundled core
 
