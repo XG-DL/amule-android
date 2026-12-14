@@ -83,3 +83,22 @@ if [[ -f app/src/androidTest/java/uk/xgdl/amuleprobe/NativeUiSmokeTest.java ]]; 
         exit 1
     fi
 fi
+
+# Search-persistence regression: a search closed through the API must not come back
+# after the daemon restarts.
+if [[ -f app/src/androidTest/java/uk/xgdl/amuleprobe/SearchPersistenceTest.java ]]; then
+    if ! search_output=$(adb shell am instrument -w -r \
+        -e class uk.xgdl.amuleprobe.SearchPersistenceTest \
+        uk.xgdl.amuleprobe.test/androidx.test.runner.AndroidJUnitRunner); then
+        printf '%s\n' "$search_output"
+        exit 1
+    fi
+    printf '%s\n' "$search_output"
+    if [[ "$search_output" != *'OK (1 test)'* \
+            || "$search_output" == *'FAILURES!!!'* \
+            || "$search_output" != *'INSTRUMENTATION_CODE: -1'* ]]; then
+        printf 'Search-persistence instrumentation did not report success.\n' >&2
+        adb logcat -d -t 300 -s 'AndroidRuntime:E' '*:S' >&2 || true
+        exit 1
+    fi
+fi
