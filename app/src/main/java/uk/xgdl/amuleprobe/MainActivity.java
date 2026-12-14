@@ -4738,7 +4738,7 @@ public final class MainActivity extends Activity {
             @Override public void onNothingSelected(android.widget.AdapterView<?> parent) { }
         });
         group.addView(language, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
-        group.addView(bodyText("The native interface includes English, Catalan, Spanish, French, Hindi, Italian, Dutch, Brazilian Portuguese, Russian, Simplified Chinese, Swedish and Turkish. Names and statistics supplied by aMule remain in the core's language."));
+        group.addView(bodyText(tr("The native interface is available in English, Catalan, Spanish, French, Hindi, Italian, Dutch, Brazilian Portuguese, Russian, Simplified Chinese, Swedish and Turkish. Names and statistics supplied by aMule remain in the core's language.")));
         pageContent.addView(group, marginParams(0, 0, 0, 10));
 
         LinearLayout graphGroup = card();
@@ -5359,8 +5359,10 @@ public final class MainActivity extends Activity {
         String version = "unknown";
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
         catch (android.content.pm.PackageManager.NameNotFoundException ignored) { }
-        about.addView(bodyText("Native Android interface  ·  app version " + version));
-        about.addView(bodyText("The native interface uses the aMule core and its local API."));
+        TextView versionText = bodyText("V " + version);
+        versionText.setGravity(Gravity.CENTER);
+        about.addView(versionText, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         pageContent.addView(about, marginParams(0, 0, 0, 10));
 
         LinearLayout versions = card();
