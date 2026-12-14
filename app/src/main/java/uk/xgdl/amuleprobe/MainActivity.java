@@ -191,7 +191,12 @@ public final class MainActivity extends Activity {
     private Spinner searchType;
     private Spinner searchFileTypeSpinner;
     private String selectedPage = "Downloads";
+    private static final int API_FAILURE_THRESHOLD = 3;
     private String lastApiError;
+    /** Consecutive failed snapshot requests. The footer only turns red past the threshold, so
+     *  a single dropped request (the API restarting its helper, an update tearing down the
+     *  service) does not flash an error that is already fixing itself. */
+    private int apiFailureStreak;
     private String downloadFilterQuery = "";
     private String downloadFilterStatus = "All";
     private String downloadFilterCategory = "All";
@@ -795,6 +800,10 @@ public final class MainActivity extends Activity {
         String error = prefs.getString(AmuleService.LAST_ERROR, "");
         if (!error.isEmpty()) {
             showStartupApiError(error, false);
+            // The service retries a failed start on its own, so keep looking: without this
+            // the screen would sit on an error that the next successful start had fixed.
+            attempts = 0;
+            handler.postDelayed(this::checkReady, 2000);
             return;
         }
         if (++attempts > 180) {
@@ -952,6 +961,7 @@ public final class MainActivity extends Activity {
                         status = nextStatus;
                         if (nextDownloads != null) downloads = nextDownloads;
                         lastApiError = null;
+                        apiFailureStreak = 0;
                         eventStreamLive = false;
                         if (selectedPage.equals("Search")) refreshSearch();
                         else if (!selectedPage.equals("Downloads")) refreshSectionData();
@@ -1087,7 +1097,13 @@ public final class MainActivity extends Activity {
                     status = resultStatus;
                     downloads = resultDownloads;
                     refreshing.set(false);
-                    lastApiError = resultError;
+                    if (resultError == null) {
+                        apiFailureStreak = 0;
+                    } else {
+                        apiFailureStreak++;
+                    }
+                    lastApiError = resultError == null || apiFailureStreak >= API_FAILURE_THRESHOLD
+                            ? resultError : null;
                     if (selectedPage.equals("Downloads") && downloadsChanged) updateDownloadRows();
                     else if (selectedPage.equals("Networks") && networkChanged
                             || selectedPage.equals("Search") && searchOptionsChanged) renderLivePage();
@@ -5655,12 +5671,24 @@ public final class MainActivity extends Activity {
                 .show();
     }
 
+    /** Pads the root past the status and navigation bars.
+     *
+     *  <p>This deliberately does not install an inset listener. The root is attached to the
+     *  window before the first insets are dispatched, so a root listener can just not run;
+     *  the padding then stays at zero and the toolbar draws under the status bar until some
+     *  later layout pass. Reading the root's attached insets whenever its layout changes is
+     *  not tied to dispatch order. */
     private void applySystemBarInsets(View content) {
-        content.setOnApplyWindowInsetsListener((view, insets) -> {
-            int insetTypes = WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout();
-            Insets bars = insets.getInsets(insetTypes);
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return new WindowInsets.Builder(insets).setInsets(insetTypes, Insets.NONE).build();
+        int bars = WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout();
+        content.addOnLayoutChangeListener((view, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            WindowInsets insets = view.getRootWindowInsets();
+            if (insets == null) return;
+            Insets padding = insets.getInsets(bars);
+            if (view.getPaddingLeft() != padding.left || view.getPaddingTop() != padding.top
+                    || view.getPaddingRight() != padding.right || view.getPaddingBottom() != padding.bottom) {
+                view.setPadding(padding.left, padding.top, padding.right, padding.bottom);
+            }
         });
         content.requestApplyInsets();
     }
