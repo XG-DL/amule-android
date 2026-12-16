@@ -19,13 +19,8 @@ import java.util.List;
  * own; an update that users can act on is an app update.
  */
 final class AppUpdateChecker {
-    /**
-     * The transferred repository is renamed when it moves into another organisation, so
-     * GitHub redirects {owner}/amule-android. Switching the constant to the new home avoids
-     * a redirect on every check.
-     */
     private static final String LATEST_RELEASE_URL =
-            "https://api.github.com/repos/XG-DL/amule-android/releases/latest";
+            "https://api.github.com/repos/amule-org/amule-android/releases/latest";
 
     static final class Result {
         final String latestVersion;

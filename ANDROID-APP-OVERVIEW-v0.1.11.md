@@ -44,4 +44,4 @@ This release bundles aMule 3.2.0 plus the Android core patch, replacing the deve
 
 The APK supports ARM64 devices running Android 13 or newer. Remote mode requires a reachable aMule 3.1.0 or newer core with EC enabled and the correct EC credentials.
 
-Please report bugs or request features through the [GitHub issue tracker](https://github.com/XG-DL/amule-android/issues). Include the app version, Android version, device model and steps to reproduce. Do not post passwords or private connection details.
+Please report bugs or request features through the [GitHub issue tracker](https://github.com/amule-org/amule-android/issues). Include the app version, Android version, device model and steps to reproduce. Do not post passwords or private connection details.

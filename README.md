@@ -55,7 +55,7 @@ The bundled aMule core includes local-router UPnP port mapping. It is off by def
 
 ## Build and install
 
-Download the latest **[aMule for Android release APK](https://github.com/XG-DL/amule-android/releases)** and install it on an ARM64 Android 13 or newer device. Android may ask you to allow installs from the app you used to open the APK. The APK packages the included ARM64 executables, built from the core pinned in [`native-core/core-pin.txt`](native-core/core-pin.txt); it does not recompile the aMule core.
+Download the latest **[aMule for Android release APK](https://github.com/amule-org/amule-android/releases)** and install it on an ARM64 Android 13 or newer device. Android may ask you to allow installs from the app you used to open the APK. The APK packages the included ARM64 executables, built from the core pinned in [`native-core/core-pin.txt`](native-core/core-pin.txt); it does not recompile the aMule core.
 
 Completed-download history import/export requires matching history API support in the bundled aMule core; that support is not included in this release.
 
@@ -78,7 +78,7 @@ Project maintainers can prepare the signed release APK with `python3 scripts/bui
 
 ## Support and feedback
 
-Please report bugs and request features through the [GitHub issue tracker](https://github.com/XG-DL/amule-android/issues). Include the app version, Android version and device model, plus steps to reproduce. Do not include passwords or private connection details.
+Please report bugs and request features through the [GitHub issue tracker](https://github.com/amule-org/amule-android/issues). Include the app version, Android version and device model, plus steps to reproduce. Do not include passwords or private connection details.
 
 The About screen lists the bundled core from `native-core/core-pin.txt` as information, along with the running API and core versions. **Check for updates** compares the installed app version with the latest GitHub release and offers the release page when a newer one exists; the bundled core can only change with a new APK.
 

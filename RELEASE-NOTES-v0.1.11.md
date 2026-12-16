@@ -24,4 +24,4 @@ This release moves the bundled core from a development snapshot to the stable aM
 
 ## Report bugs or request features
 
-Use the [GitHub issue tracker](https://github.com/XG-DL/amule-android/issues). Include the app version, Android version, device model and steps to reproduce. Do not post passwords or private connection details.
+Use the [GitHub issue tracker](https://github.com/amule-org/amule-android/issues). Include the app version, Android version, device model and steps to reproduce. Do not post passwords or private connection details.
