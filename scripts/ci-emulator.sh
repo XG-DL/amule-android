@@ -31,7 +31,7 @@ if ! test_output=$(adb shell am instrument -w -r \
     exit 1
 fi
 printf '%s\n' "$test_output"
-if [[ "$test_output" != *'OK (5 tests)'* \
+if [[ "$test_output" != *'OK (6 tests)'* \
         || "$test_output" == *'FAILURES!!!'* \
         || "$test_output" != *'INSTRUMENTATION_CODE: -1'* ]]; then
     printf 'Exporter instrumentation did not report success.\n' >&2

@@ -13,6 +13,7 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Environment;
 import android.os.IBinder;
 import android.text.format.Formatter;
 
@@ -29,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executors;
@@ -185,6 +187,7 @@ public final class AmuleService extends Service {
             }
             android.content.SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
             boolean remote = prefs.getBoolean(REMOTE_ENABLED, false);
+            if (!remote) writeAllowedRemoteDirectories(config);
             String ecPassword;
             String ecHost;
             int ecPort;
@@ -777,6 +780,27 @@ public final class AmuleService extends Service {
                 || !file.setReadable(true, true) || !file.setWritable(true, true)) {
             throw new IOException("Could not restrict permissions on " + file.getName());
         }
+    }
+
+    private void writeAllowedRemoteDirectories(File config) throws IOException {
+        File allowed = new File(config, "allowed-remote-dirs.dat");
+        LinkedHashSet<String> roots = new LinkedHashSet<>();
+        if (allowed.isFile()) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    new FileInputStream(allowed), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    line = line.trim();
+                    if (!line.isEmpty()) roots.add(line);
+                }
+            }
+        }
+        roots.add(config.getAbsolutePath());
+        File downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        if (downloads != null) roots.add(downloads.getAbsolutePath());
+        StringBuilder text = new StringBuilder();
+        for (String root : roots) text.append(root).append('\n');
+        writePrivateFile(allowed, text.toString());
     }
 
     private void createNotificationChannel() {

@@ -4873,7 +4873,8 @@ public final class MainActivity extends Activity {
         if (category.startsWith("remote_controls.external_connections")) return true;
         return key.equals("daemon_host_name") || key.equals("user_hash")
                 || key.equals("password_set") || key.equals("download_in_progress") || key.equals("loaded_source")
-                || key.equals("db_path") || key.equals("db_loaded") || key.equals("last_update_status");
+                || key.equals("db_path") || key.equals("db_loaded") || key.equals("last_update_status")
+                || (category.equals("directories") && key.equals("allowed_remote_roots"));
     }
 
     private static boolean isPasswordPreference(String path) {
